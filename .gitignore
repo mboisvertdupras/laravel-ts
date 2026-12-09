@@ -1,0 +1,21 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies & builds
+node_modules/
+dist/
+public/build/
+database/*.sqlite
+.wrangler/
+*.tsbuildinfo
+storage/framework/sessions/*
+!storage/framework/sessions/.gitkeep
+
+# Editors & OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

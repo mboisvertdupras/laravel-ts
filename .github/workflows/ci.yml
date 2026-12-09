@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [0.x, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  backend-and-frontend:
+    name: Typecheck, Guardrails, Tests & Builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: starter
+
+      - name: Check npm availability or link sibling framework checkout
+        id: fw
+        working-directory: starter
+        run: |
+          if npm view laravel-ts@0.3.0 version >/dev/null 2>&1; then
+            echo "source=npm" >> "$GITHUB_OUTPUT"
+          else
+            echo "source=local" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout sibling laravel-ts-framework
+        if: steps.fw.outputs.source == 'local'
+        uses: actions/checkout@v4
+        with:
+          repository: mboisvertdupras/laravel-ts-framework
+          ref: 0.x
+          path: laravel-ts-framework
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install framework dependencies (local fallback)
+        if: steps.fw.outputs.source == 'local'
+        working-directory: laravel-ts-framework
+        run: bun install
+
+      - name: Link local framework checkout
+        if: steps.fw.outputs.source == 'local'
+        working-directory: starter
+        run: bun run scripts/use-local-framework.ts ../laravel-ts-framework
+
+      - name: Install starter dependencies
+        working-directory: starter
+        run: bun install
+
+      - name: Typecheck
+        working-directory: starter
+        run: bun run typecheck
+
+      - name: Guardrails check (LTS001-LTS007)
+        working-directory: starter
+        run: bun run check
+
+      - name: Run feature tests
+        working-directory: starter
+        run: bun test
+
+      - name: Verify CLI route:list & docs-path
+        working-directory: starter
+        run: |
+          bun run laravel route:list
+          bun run .agents/skills/writing-laravel-ts-apps/scripts/docs-path.ts
+
+      - name: Build frontend & verify portable Cloudflare Worker bundle
+        working-directory: starter
+        run: |
+          bun run build
+          bun run build:worker
+          if grep -E '"bun:|"node:|'\''bun:|'\''node:|\bBun\.|\bDeno\.' dist/worker/worker.js; then
+            echo "Runtime-specific reference found in Worker bundle!"
+            exit 1
+          fi

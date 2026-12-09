@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.3.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          TAG="${INPUT_TAG:-$GITHUB_REF_NAME}"
+          NOTES="Starter release ${TAG}. See [laravel-ts-framework ${TAG}](https://github.com/mboisvertdupras/laravel-ts-framework/releases/tag/${TAG}) for framework changelog and upgrade instructions."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "Laravel TS $TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" --title "Laravel TS $TAG" --notes "$NOTES" --generate-notes
+          fi
