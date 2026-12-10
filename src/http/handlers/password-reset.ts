@@ -17,14 +17,14 @@ import { ResetPasswordNotification } from "../../notifications/post-published";
 export const ForgotPasswordInput = defineInput({
   authorize: "anyone",
   schema: z.object({
-    email: rules.email(),
+    email: rules.email().toLowerCase(),
   }),
 });
 
 export const ResetPasswordInput = defineInput({
   authorize: "anyone",
   schema: z.object({
-    email: rules.email(),
+    email: rules.email().toLowerCase(),
     token: z.string().min(1, "The token field is required."),
     password: z.string().min(8, "The password must be at least 8 characters."),
   }),
