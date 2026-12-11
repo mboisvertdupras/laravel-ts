@@ -9,9 +9,9 @@ import {
   defineMailable,
   minutes,
   seconds,
-} from "@laravel-ts/core";
-import { HeadManager, view } from "@laravel-ts/http";
-import { DatabaseQueueDriver } from "@laravel-ts/queue";
+} from "@tamarak/laravel-ts-core";
+import { HeadManager, view } from "@tamarak/laravel-ts-http";
+import { DatabaseQueueDriver } from "@tamarak/laravel-ts-queue";
 import { createStarterTestApp } from "../setup";
 
 describe("Production Hardening Integration", () => {

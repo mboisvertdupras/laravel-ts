@@ -6,7 +6,7 @@ description: Primary entry skill for building portable, multi-runtime Laravel fo
 # Writing Laravel for TypeScript Apps
 
 ## 1. Consult Installed Docs First
-Run the offline locator script to read the exact Markdown docs bundled with the installed `laravel-ts` package:
+Run the offline locator script to read the exact Markdown docs bundled with the installed `@tamarak/laravel-ts` package:
 
 ```sh
 bun run .agents/skills/writing-laravel-ts-apps/scripts/docs-path.ts

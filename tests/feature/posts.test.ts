@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import path from "node:path";
-import { runCli } from "@laravel-ts/cli";
-import { Decimal, hours, minutes, PasswordHash, RememberToken, type JsonSafe } from "@laravel-ts/core";
-import { DatabaseSessionDriver, json, MemorySessionDriver, SessionStore, SESSION_COOKIE_NAME } from "@laravel-ts/http";
-import { withRollbackTransaction } from "@laravel-ts/testing";
+import { runCli } from "@tamarak/laravel-ts-cli";
+import { Decimal, hours, minutes, PasswordHash, RememberToken, type JsonSafe } from "@tamarak/laravel-ts-core";
+import { DatabaseSessionDriver, json, MemorySessionDriver, SessionStore, SESSION_COOKIE_NAME } from "@tamarak/laravel-ts-http";
+import { withRollbackTransaction } from "@tamarak/laravel-ts-testing";
 import { seedStarterDatabase } from "../../database/seeders";
 import { PostPublished } from "../../src/events/posts";
 import { ProcessPost } from "../../src/jobs/process-post";

@@ -1,4 +1,4 @@
-import { defineMailable } from "@laravel-ts/core";
+import { defineMailable } from "@tamarak/laravel-ts-core";
 
 export const PostPublishedMail = defineMailable<{ email: string; title: string }>({
   name: "PostPublishedMail",

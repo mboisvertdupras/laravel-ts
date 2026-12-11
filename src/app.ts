@@ -1,12 +1,12 @@
-import { allowIf, defineApp, defineGate, minutes, sessionAuth, type AppContext as BaseAppContext } from "@laravel-ts/core";
+import { allowIf, defineApp, defineGate, minutes, sessionAuth, type AppContext as BaseAppContext } from "@tamarak/laravel-ts-core";
 import {
   corsMiddleware,
   inertiaMiddleware,
   securityHeadersMiddleware,
   type MiddlewareFn,
   type RequestContext as BaseRequestContext,
-} from "@laravel-ts/http";
-import { defineSchedule } from "@laravel-ts/queue";
+} from "@tamarak/laravel-ts-http";
+import { defineSchedule } from "@tamarak/laravel-ts-queue";
 import { eq } from "drizzle-orm";
 import type { BaseSQLiteDatabase } from "drizzle-orm/sqlite-core";
 import { migrations } from "../database/migrations";

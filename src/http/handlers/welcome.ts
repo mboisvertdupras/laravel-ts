@@ -1,4 +1,4 @@
-import { inertia } from "@laravel-ts/http";
+import { inertia } from "@tamarak/laravel-ts-http";
 import type { RequestContext } from "../../app";
 
 export async function show(ctx: RequestContext) {

@@ -46,4 +46,4 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `queues-and-workflows` — Queued jobs, durable workflows, events/listeners, and `ctx.background()` (`waitUntil`).
 - `testing-laravel-ts-apps` — In-process feature tests, `FakeClock`, subsystem fakes, and Workers portability tests.
 - `inertia-frontend` — Inertia v3 deferred/partial/always props, `InferPageProps`, and Vite Plus assets.
-- `upgrading-laravel-ts` — Upgrading `laravel-ts` using the bundled `docs/upgrade.md`.
+- `upgrading-laravel-ts` — Upgrading `@tamarak/laravel-ts` using the bundled `docs/upgrade.md`.

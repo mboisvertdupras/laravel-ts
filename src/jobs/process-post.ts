@@ -1,4 +1,4 @@
-import { defineJob } from "@laravel-ts/core";
+import { defineJob } from "@tamarak/laravel-ts-core";
 
 export const ProcessPost = defineJob<{ postId: number; title: string }>({
   name: "ProcessPost",

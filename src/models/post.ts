@@ -1,5 +1,5 @@
-import { allowIf, definePolicy } from "@laravel-ts/core";
-import { defineFactory, sqliteTimestamps } from "@laravel-ts/db";
+import { allowIf, definePolicy } from "@tamarak/laravel-ts-core";
+import { defineFactory, sqliteTimestamps } from "@tamarak/laravel-ts-db";
 import { relations } from "drizzle-orm";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { users, type SafeUser } from "./user";

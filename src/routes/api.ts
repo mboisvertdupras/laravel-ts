@@ -1,4 +1,4 @@
-import { json, stream, type RouteGroup } from "@laravel-ts/http";
+import { json, stream, type RouteGroup } from "@tamarak/laravel-ts-http";
 import type { RequestContext } from "../app";
 import { PostResolver } from "../http/handlers/posts";
 import type { Post } from "../models/post";

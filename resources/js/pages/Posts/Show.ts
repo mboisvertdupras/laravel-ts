@@ -1,4 +1,4 @@
-import type { InferPageProps } from "@laravel-ts/http";
+import type { InferPageProps } from "@tamarak/laravel-ts-http";
 import type { show } from "../../../../src/http/handlers/posts";
 
 export type ShowProps = InferPageProps<typeof show>;

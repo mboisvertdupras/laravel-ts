@@ -1,6 +1,6 @@
-import { defineInput, defineQuery, sometimes } from "@laravel-ts/core";
-import { paginateQuery } from "@laravel-ts/db";
-import { inertia, json, redirect, type RouteModelResolver } from "@laravel-ts/http";
+import { defineInput, defineQuery, sometimes } from "@tamarak/laravel-ts-core";
+import { paginateQuery } from "@tamarak/laravel-ts-db";
+import { inertia, json, redirect, type RouteModelResolver } from "@tamarak/laravel-ts-http";
 import { count, desc, eq, like } from "drizzle-orm";
 import { z } from "zod/v4";
 import { publishPost } from "../../actions/posts";
