@@ -3,18 +3,18 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { ReverbHub, RuntimeBroadcastBus } from "@laravel-ts/broadcast";
-import { runCli } from "@laravel-ts/cli";
-import { FakeMail, Lottery, Num, Str } from "@laravel-ts/core";
+import { ReverbHub, RuntimeBroadcastBus } from "@tamarak/laravel-ts-broadcast";
+import { runCli } from "@tamarak/laravel-ts-cli";
+import { FakeMail, Lottery, Num, Str } from "@tamarak/laravel-ts-core";
 import {
   RuntimeNotificationBus,
   WebhookSlackDriver,
   WebhookSmsDriver,
   defineNotification,
-} from "@laravel-ts/notifications";
-import { BunProcessRunner } from "@laravel-ts/runtime-bun";
-import { SqliteFtsSearchEngine } from "@laravel-ts/search";
-import { SocialManager, githubProvider } from "@laravel-ts/social";
+} from "@tamarak/laravel-ts-notifications";
+import { BunProcessRunner } from "@tamarak/laravel-ts-runtime-bun";
+import { SqliteFtsSearchEngine } from "@tamarak/laravel-ts-search";
+import { SocialManager, githubProvider } from "@tamarak/laravel-ts-social";
 import { UserFactory } from "../../src/models/user";
 import { AuditPackage, AuditTrailFeature } from "../../src/packages/audit-package";
 import { appChannels } from "../../src/routes/channels";
@@ -234,7 +234,7 @@ describe("Tier 3: Extended Ecosystem (v1.0)", () => {
     try {
       // Package route mounted into HTTP kernel automatically
       const pingRes = await app.get("/api/audit/ping");
-      pingRes.assertOk().assertJson({ package: "laravel-ts/audit-demo", ok: true });
+      pingRes.assertOk().assertJson({ package: "@tamarak/laravel-ts/audit-demo", ok: true });
 
       // Package feature flag registered automatically
       const features = app.fakeFeature();

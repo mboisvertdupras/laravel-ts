@@ -6,8 +6,8 @@ import {
   minutes,
   randomHex,
   rules,
-} from "@laravel-ts/core";
-import { json } from "@laravel-ts/http";
+} from "@tamarak/laravel-ts-core";
+import { json } from "@tamarak/laravel-ts-http";
 import { eq } from "drizzle-orm";
 import { z } from "zod/v4";
 import type { RequestContext } from "../../app";

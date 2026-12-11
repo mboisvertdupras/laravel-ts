@@ -1,4 +1,4 @@
-import { defineFeature } from "@laravel-ts/core";
+import { defineFeature } from "@tamarak/laravel-ts-core";
 import type { SafeUser } from "../models/user";
 
 export const AiSummaryFeature = defineFeature<SafeUser | undefined, boolean>({

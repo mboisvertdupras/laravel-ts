@@ -1,5 +1,5 @@
-import { abort, minutes } from "@laravel-ts/core";
-import { json } from "@laravel-ts/http";
+import { abort, minutes } from "@tamarak/laravel-ts-core";
+import { json } from "@tamarak/laravel-ts-http";
 import { eq } from "drizzle-orm";
 import type { RequestContext } from "../../app";
 import { users } from "../../models/user";

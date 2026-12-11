@@ -1,5 +1,5 @@
-import { hours, minutes } from "@laravel-ts/core";
-import { defineWorkflow } from "@laravel-ts/workflow";
+import { hours, minutes } from "@tamarak/laravel-ts-core";
+import { defineWorkflow } from "@tamarak/laravel-ts-workflow";
 import type { AppContext } from "../app";
 
 export const PublishPostWorkflow = defineWorkflow<

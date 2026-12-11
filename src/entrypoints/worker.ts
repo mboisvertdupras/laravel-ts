@@ -1,4 +1,4 @@
-import { toCloudflareWorker, type CloudflareQueueEnvelope } from "@laravel-ts/runtime-cloudflare";
+import { toCloudflareWorker, type CloudflareQueueEnvelope } from "@tamarak/laravel-ts-runtime-cloudflare";
 import { appConfig } from "../app";
 
 export interface WorkerEnv extends Record<string, unknown> {

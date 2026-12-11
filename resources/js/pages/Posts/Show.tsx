@@ -1,4 +1,4 @@
-import type { InferPageProps } from "@laravel-ts/inertia";
+import type { InferPageProps } from "@tamarak/laravel-ts-inertia";
 import type { show } from "../../../../src/http/handlers/posts";
 
 export type ShowProps = InferPageProps<typeof show>;

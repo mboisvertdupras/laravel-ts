@@ -1,5 +1,5 @@
-import { ValidationError, defineInput, rules } from "@laravel-ts/core";
-import { inertia, redirect } from "@laravel-ts/http";
+import { ValidationError, defineInput, rules } from "@tamarak/laravel-ts-core";
+import { inertia, redirect } from "@tamarak/laravel-ts-http";
 import { eq } from "drizzle-orm";
 import { z } from "zod/v4";
 import type { RequestContext } from "../../app";

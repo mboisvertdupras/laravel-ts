@@ -1,5 +1,5 @@
-import { PasswordHash, RememberToken } from "@laravel-ts/core";
-import { defineFactory, sqliteTimestamps } from "@laravel-ts/db";
+import { PasswordHash, RememberToken } from "@tamarak/laravel-ts-core";
+import { defineFactory, sqliteTimestamps } from "@tamarak/laravel-ts-db";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const users = sqliteTable("users", {

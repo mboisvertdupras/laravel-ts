@@ -25,7 +25,7 @@ jobs:
         id: fw
         working-directory: starter
         run: |
-          if npm view laravel-ts@0.3.0 version >/dev/null 2>&1; then
+          if npm view @tamarak/laravel-ts@0.3.0 version >/dev/null 2>&1; then
             echo "source=npm" >> "$GITHUB_OUTPUT"
           else
             echo "source=local" >> "$GITHUB_OUTPUT"
@@ -36,7 +36,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: mboisvertdupras/laravel-ts-framework
-          ref: 0.x
+          ref: main
           path: laravel-ts-framework
 
       - uses: oven-sh/setup-bun@v2

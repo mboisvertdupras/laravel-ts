@@ -1,6 +1,6 @@
 import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
-import { runBunSqliteMigrations } from "@laravel-ts/runtime-bun";
+import { runBunSqliteMigrations } from "@tamarak/laravel-ts-runtime-bun";
 import { migrations } from "../../database/migrations";
 import worker from "../../src/entrypoints/worker";
 

@@ -1,4 +1,4 @@
-import { defineMigration } from "@laravel-ts/db";
+import { defineMigration } from "@tamarak/laravel-ts-db";
 
 export const migrations = [
   defineMigration({

@@ -1,4 +1,4 @@
-import { serveBun } from "@laravel-ts/runtime-bun";
+import { serveBun } from "@tamarak/laravel-ts-runtime-bun";
 import { appConfig } from "../app";
 
 if (import.meta.main) {

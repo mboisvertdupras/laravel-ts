@@ -1,5 +1,5 @@
-import { renderTemplate } from "@laravel-ts/core";
-import { defineNotification } from "@laravel-ts/notifications";
+import { renderTemplate } from "@tamarak/laravel-ts-core";
+import { defineNotification } from "@tamarak/laravel-ts-notifications";
 
 export const PostPublishedNotification = defineNotification<{ postId: number; title: string }>({
   name: "PostPublishedNotification",
