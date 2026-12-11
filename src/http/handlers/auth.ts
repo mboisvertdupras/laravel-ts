@@ -8,7 +8,7 @@ import { users } from "../../models/user";
 export const LoginInput = defineInput({
   authorize: "anyone",
   schema: z.object({
-    email: rules.email(),
+    email: rules.email().toLowerCase(),
     password: z.string().min(1, "The password field is required."),
   }),
 });

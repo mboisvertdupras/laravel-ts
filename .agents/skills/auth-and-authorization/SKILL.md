@@ -10,3 +10,4 @@ description: Session auth, stateless API Bearer tokens, definePolicy, rate limit
 - Authentication never implies authorization: enforce `definePolicy<SafeUser, Model>(...)` via `ctx.authorize(...)` or `defineInput({ authorize })`.
 - Protect auth endpoints with `.middleware("throttle:5,1")` or named `rateLimiters`.
 - Wrap secrets in `PasswordHash` / `RememberToken` (`LTS004`); never serialize them in `json()` or `inertia.render()`.
+- Store emails lowercase and lowercase them in every auth input (`rules.email().toLowerCase()`) so lookups by `users.email` match regardless of the case a user types; do the same for emails from social profiles.

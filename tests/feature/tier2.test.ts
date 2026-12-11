@@ -52,6 +52,37 @@ describe("Tier 2: Full-Stack Production Standard", () => {
     }
   });
 
+  test("auth flows lowercase submitted emails so mixed-case input finds the lowercase-registered user", async () => {
+    const app = await createStarterTestApp();
+    try {
+      const notifications = app.fakeNotifications();
+      const user = await app.create(UserFactory, {
+        email: "mixed@example.com",
+        passwordHash: await app.booted.hasher.hash("old-password-123"),
+      });
+
+      (await app.postForm("/forgot-password", { email: "MIXED@example.com" })).assertOk();
+      notifications.assertSentTo({ id: user.id, email: user.email, type: "user" }, ResetPasswordNotification);
+      const token = notifications.sent[0]!.payload.token as string;
+
+      app.travel(minutes(2));
+      (
+        await app.postForm("/reset-password", {
+          email: "Mixed@EXAMPLE.com",
+          token,
+          password: "new-password-456",
+        })
+      ).assertOk();
+
+      app.travel(minutes(2));
+      (
+        await app.postForm("/login", { email: "Mixed@Example.COM", password: "new-password-456" })
+      ).assertRedirect("/");
+    } finally {
+      await app.close();
+    }
+  });
+
   test("password reset issues time-limited token, resets password, allows login, enforces single-use & expiry", async () => {
     const app = await createStarterTestApp();
     try {
