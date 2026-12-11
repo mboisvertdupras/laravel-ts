@@ -16,7 +16,7 @@ const args = process.argv.slice(2);
 const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8")) as PackageJson;
 
 if (args[0] === "--restore") {
-  const version = args[1] ?? "0.3.0";
+  const version = args[1] ?? "0.3.1";
   const range = `^${version.replace(/^v/, "")}`;
   for (const key of Object.keys(manifest.dependencies ?? {})) {
     if (key === "@tamarak/laravel-ts" || key.startsWith("@tamarak/laravel-ts-")) {

@@ -25,7 +25,7 @@ jobs:
         id: fw
         working-directory: starter
         run: |
-          if npm view @tamarak/laravel-ts@0.3.0 version >/dev/null 2>&1; then
+          if npm view @tamarak/laravel-ts@0.3.1 version >/dev/null 2>&1; then
             echo "source=npm" >> "$GITHUB_OUTPUT"
           else
             echo "source=local" >> "$GITHUB_OUTPUT"
