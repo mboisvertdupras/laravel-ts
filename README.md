@@ -28,7 +28,7 @@ bun run scripts/use-local-framework.ts ../laravel-ts-framework
 bun install
 
 # Restore clean npm version ranges before committing:
-bun run scripts/use-local-framework.ts --restore 0.3.0
+bun run scripts/use-local-framework.ts --restore 0.3.1
 ```
 
 ## Verification & Worker Build
