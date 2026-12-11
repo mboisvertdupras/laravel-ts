@@ -1,5 +1,5 @@
-import { broadcastingAuthHandler } from "@laravel-ts/broadcast";
-import type { RouteGroup } from "@laravel-ts/http";
+import { broadcastingAuthHandler } from "@tamarak/laravel-ts-broadcast";
+import type { RouteGroup } from "@tamarak/laravel-ts-http";
 import { appChannels } from "./channels";
 import * as auth from "../http/handlers/auth";
 import * as passwordReset from "../http/handlers/password-reset";

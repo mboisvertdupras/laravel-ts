@@ -19,7 +19,7 @@ if (args[0] === "--restore") {
   const version = args[1] ?? "0.3.0";
   const range = `^${version.replace(/^v/, "")}`;
   for (const key of Object.keys(manifest.dependencies ?? {})) {
-    if (key === "laravel-ts" || key.startsWith("@laravel-ts/")) {
+    if (key === "@tamarak/laravel-ts" || key.startsWith("@tamarak/laravel-ts-")) {
       manifest.dependencies![key] = range;
     }
   }

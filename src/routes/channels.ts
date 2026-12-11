@@ -1,4 +1,4 @@
-import { defineChannels } from "@laravel-ts/broadcast";
+import { defineChannels } from "@tamarak/laravel-ts-broadcast";
 import type { SafeUser } from "../models/user";
 
 export const appChannels = defineChannels<SafeUser>((channels) => {

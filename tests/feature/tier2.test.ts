@@ -7,10 +7,10 @@ import {
   milliseconds,
   minutes,
   seconds,
-} from "@laravel-ts/core";
-import { DatabaseNotificationStore } from "@laravel-ts/db";
-import { RuntimeNotificationBus } from "@laravel-ts/notifications";
-import { verifyStorageTemporaryUrl } from "@laravel-ts/storage";
+} from "@tamarak/laravel-ts-core";
+import { DatabaseNotificationStore } from "@tamarak/laravel-ts-db";
+import { RuntimeNotificationBus } from "@tamarak/laravel-ts-notifications";
+import { verifyStorageTemporaryUrl } from "@tamarak/laravel-ts-storage";
 import { eq } from "drizzle-orm";
 import { AiSummaryFeature } from "../../src/features/ai-summary";
 import { UserFactory, users } from "../../src/models/user";

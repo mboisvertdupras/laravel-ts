@@ -1,4 +1,4 @@
-import { defineMigration } from "@laravel-ts/db";
+import { defineMigration } from "@tamarak/laravel-ts-db";
 
 export const migration = defineMigration({
   id: "0001_01_01_000003_create_jobs_table",

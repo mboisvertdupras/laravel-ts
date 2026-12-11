@@ -1,4 +1,4 @@
-import { laravelSqliteTables } from "@laravel-ts/db";
+import { laravelSqliteTables } from "@tamarak/laravel-ts-db";
 import { posts, postsRelations } from "./post";
 import { passwordResetTokens, users } from "./user";
 

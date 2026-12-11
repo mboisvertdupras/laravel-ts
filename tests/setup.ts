@@ -1,5 +1,5 @@
-import { createBunRuntime, runBunSqliteMigrations } from "@laravel-ts/runtime-bun";
-import { createTestApp } from "@laravel-ts/testing";
+import { createBunRuntime, runBunSqliteMigrations } from "@tamarak/laravel-ts-runtime-bun";
+import { createTestApp } from "@tamarak/laravel-ts-testing";
 import { migrations } from "../database/migrations";
 import { appConfig } from "../src/app";
 import { schema } from "../src/models/schema";
