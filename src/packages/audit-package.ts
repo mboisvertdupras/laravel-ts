@@ -8,14 +8,14 @@ export const AuditTrailFeature = defineFeature({
 });
 
 export const AuditPackage = definePackage({
-  name: "@tamarak/laravel-ts/audit-demo",
+  name: "acme/audit-demo",
   version: "1.0.0",
   features: [AuditTrailFeature],
   routes: {
     api(api) {
       api.get("/audit/ping", (ctx: RequestContext) => {
         return json({
-          package: "@tamarak/laravel-ts/audit-demo",
+          package: "acme/audit-demo",
           ok: true,
           at: ctx.clock.now().toISOString(),
         });
@@ -34,6 +34,6 @@ export const AuditPackage = definePackage({
     },
   ],
   boot(app) {
-    app.logger.info("AuditPackage booted", { package: "@tamarak/laravel-ts/audit-demo" });
+    app.logger.info("AuditPackage booted", { package: "acme/audit-demo" });
   },
 });

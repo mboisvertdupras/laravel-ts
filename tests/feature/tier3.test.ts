@@ -234,7 +234,7 @@ describe("Tier 3: Extended Ecosystem (v1.0)", () => {
     try {
       // Package route mounted into HTTP kernel automatically
       const pingRes = await app.get("/api/audit/ping");
-      pingRes.assertOk().assertJson({ package: "@tamarak/laravel-ts/audit-demo", ok: true });
+      pingRes.assertOk().assertJson({ package: "acme/audit-demo", ok: true });
 
       // Package feature flag registered automatically
       const features = app.fakeFeature();
